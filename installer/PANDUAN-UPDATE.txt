@@ -22,10 +22,17 @@ MAC
 ---
 1. Ekstrak ZIP ini ke mana saja (mis. Desktop).
 2. Double-click Install-Lacostanostra.command.
-3. Bila macOS menolak membukanya ("tidak dapat dibuka" / unidentified developer):
-   klik kanan file tersebut -> Open -> Open. Cara lain: buka Terminal lalu
-   jalankan: xattr -dr com.apple.quarantine <file .command>
-   setelah itu double-click lagi.
+3. Bila muncul peringatan macOS "Apple could not verify ... is free of
+   malware" (normal untuk file yang belum ditandatangani Apple):
+   - Klik Done (JANGAN "Move to Trash" - file kamu tidak terhapus).
+   - Buka System Settings > Privacy & Security, scroll ke bawah.
+   - Pada pesan blokir Install-Lacostanostra.command klik "Open Anyway",
+     masukkan password Mac, lalu klik Open.
+   - Di macOS versi lama: klik kanan file tersebut -> Open -> Open.
+   Cara lain lewat aplikasi Terminal:
+     xattr -dr com.apple.quarantine <path-folder>/Install-Lacostanostra.command
+   lalu double-click lagi filenya. Atau jalankan langsung di Terminal:
+     bash <path-folder>/Install-Lacostanostra.command
 4. Tunggu sampai tertulis SELESAI. Chrome akan terbuka di chrome://extensions.
 5. Pada kartu Lacostanostra, klik tombol Reload (ikon panah melingkar biru).
 6. Selesai. Tekan Enter pada jendela Terminal untuk menutup.

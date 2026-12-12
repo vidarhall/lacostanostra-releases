@@ -1,0 +1,115 @@
+#!/bin/bash
+# Lacostanostra one-click updater/installer for macOS.
+# Downloads the latest release, verifies its SHA-256, backs up the current
+# extension folder, replaces it, and opens chrome://extensions.
+
+set -u
+
+UPDATE_JSON_URL="https://raw.githubusercontent.com/vidarhall/lacostanostra-releases/main/update.json"
+ZIP_URL="https://github.com/vidarhall/lacostanostra-releases/releases/latest/download/Lacostanostra.zip"
+INSTALL_DIR="$HOME/Documents/Lacostanostra"
+BACKUP_ROOT="$HOME/Documents/Lacostanostra-backups"
+WORK="$(mktemp -d)"
+
+cleanup() { rm -rf "$WORK"; }
+trap cleanup EXIT
+
+fail() {
+  echo ""
+  echo "GAGAL: $1"
+  echo "Folder ekstensi lama tidak diubah (kecuali bila pesan di atas menyebut backup)."
+  if [ -t 0 ]; then read -r -p "Tekan Enter untuk menutup..." _; fi
+  exit 1
+}
+
+echo "============================================"
+echo "  Update Lacostanostra (macOS)"
+echo "============================================"
+echo ""
+
+for tool in curl unzip shasum; do
+  command -v "$tool" >/dev/null 2>&1 || fail "Perintah wajib '$tool' tidak ditemukan di Mac ini."
+done
+
+echo "[1/6] Memeriksa versi terbaru..."
+curl -fsSL --retry 3 -o "$WORK/update.json" "$UPDATE_JSON_URL" || fail "Tidak bisa mengambil info versi terbaru. Periksa koneksi internet lalu coba lagi."
+
+extract_json_string() {
+  # $1 = key, $2 = file
+  sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$2" | head -n 1
+}
+
+VER="$(extract_json_string version "$WORK/update.json")"
+SHA_EXPECTED="$(extract_json_string sha256 "$WORK/update.json")"
+[ -n "$VER" ] || fail "File info versi (update.json) tidak valid."
+[ -n "$SHA_EXPECTED" ] || fail "File info versi (update.json) tidak valid."
+echo "Versi terbaru: $VER"
+
+INSTALLED_VER=""
+if [ -f "$INSTALL_DIR/manifest.json" ]; then
+  INSTALLED_VER="$(extract_json_string version "$INSTALL_DIR/manifest.json")"
+fi
+if [ -n "$INSTALLED_VER" ]; then
+  echo "Versi terpasang: $INSTALLED_VER"
+  if [ "$INSTALLED_VER" = "$VER" ]; then
+    echo ""
+    echo "Lacostanostra sudah versi $VER, tidak ada yang perlu diubah."
+    if [ -t 0 ]; then read -r -p "Tekan Enter untuk menutup..." _; fi
+    exit 0
+  fi
+else
+  echo "Belum ada instalasi di: $INSTALL_DIR"
+fi
+
+echo "[2/6] Mengunduh Lacostanostra v$VER..."
+curl -fsSL --retry 3 -o "$WORK/Lacostanostra.zip" "$ZIP_URL" || fail "Unduhan paket Lacostanostra gagal. Periksa koneksi internet lalu coba lagi. Folder lama tidak diubah."
+
+echo "[3/6] Memverifikasi file..."
+ACTUAL_HASH="$(shasum -a 256 "$WORK/Lacostanostra.zip" | awk '{print $1}')"
+if [ "$(printf '%s' "$ACTUAL_HASH" | tr '[:upper:]' '[:lower:]')" != "$(printf '%s' "$SHA_EXPECTED" | tr '[:upper:]' '[:lower:]')" ]; then
+  fail "Verifikasi file gagal (hash tidak cocok). Unduhan dibatalkan dan folder lama tidak diubah. Coba lagi nanti."
+fi
+
+echo "[4/6] Membuka paket..."
+mkdir -p "$WORK/extract" || fail "Tidak bisa membuat folder kerja."
+unzip -q -o "$WORK/Lacostanostra.zip" -d "$WORK/extract" || fail "Paket tidak bisa dibuka. Folder lama tidak diubah. Coba lagi nanti."
+[ -f "$WORK/extract/manifest.json" ] || fail "Paket tidak bisa dibuka. Folder lama tidak diubah. Coba lagi nanti."
+
+BACKUP_DIR=""
+echo "[5/6] Membackup folder lama (bila ada)..."
+if [ -d "$INSTALL_DIR" ]; then
+  TS="$(date +%Y%m%d-%H%M%S)"
+  BACKUP_DIR="$BACKUP_ROOT/backup-$TS"
+  mkdir -p "$BACKUP_DIR" || fail "Tidak bisa membuat folder backup."
+  cp -R "$INSTALL_DIR/." "$BACKUP_DIR/" || fail "Backup folder lama gagal. Pemasangan dibatalkan, folder lama tidak diubah."
+  echo "Backup tersimpan di: $BACKUP_DIR"
+  # Keep only the 3 newest backups.
+  ls -1dt "$BACKUP_ROOT"/backup-* 2>/dev/null | tail -n +4 | while IFS= read -r old_backup; do
+    rm -rf "$old_backup"
+  done
+fi
+
+echo "[6/6] Memasang versi $VER..."
+mkdir -p "$INSTALL_DIR" || fail "Tidak bisa membuat folder instalasi di $INSTALL_DIR."
+rsync -a --delete "$WORK/extract/" "$INSTALL_DIR/" || fail "Pemasangan gagal. Bila folder lama sudah terbackup, folder backup ada di: ${BACKUP_DIR:-$BACKUP_ROOT}"
+
+FINAL_VER="$(extract_json_string version "$INSTALL_DIR/manifest.json")"
+if [ "$FINAL_VER" != "$VER" ]; then
+  fail "Pemasangan gagal (versi terpasang $FINAL_VER, seharusnya $VER). Folder backup lama ada di: ${BACKUP_DIR:-$BACKUP_ROOT}"
+fi
+
+echo ""
+echo "============================================"
+echo "  SELESAI. Lacostanostra v$VER terpasang."
+echo "  Langkah terakhir di Chrome:"
+echo "  1. Buka chrome://extensions"
+echo "  2. Cari Lacostanostra, klik tombol Reload"
+echo "     (ikon panah melingkar biru)"
+echo "============================================"
+echo ""
+
+if [ -z "${LACOSTA_SKIP_OPEN:-}" ]; then
+  open -a "Google Chrome" "chrome://extensions" 2>/dev/null || echo "Buka chrome://extensions secara manual di Chrome."
+fi
+if [ -t 0 ]; then read -r -p "Tekan Enter untuk menutup..." _; fi
+exit 0

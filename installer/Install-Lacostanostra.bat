@@ -1,0 +1,149 @@
+@echo off
+setlocal EnableExtensions
+chcp 65001 >nul
+title Update Lacostanostra
+set "UPDATE_JSON_URL=https://raw.githubusercontent.com/vidarhall/lacostanostra-releases/main/update.json"
+set "ZIP_URL=https://github.com/vidarhall/lacostanostra-releases/releases/latest/download/Lacostanostra.zip"
+set "INSTALL_DIR=%USERPROFILE%\Documents\Lacostanostra"
+set "BACKUP_ROOT=%USERPROFILE%\Documents\Lacostanostra-backups"
+set "WORK=%TEMP%\lacostanostra-update"
+
+echo ============================================
+echo   Update Lacostanostra (Windows)
+echo ============================================
+echo.
+
+where curl >nul 2>&1
+if errorlevel 1 goto :gagal_curl
+where tar >nul 2>&1
+if errorlevel 1 goto :gagal_tar
+where powershell >nul 2>&1
+if errorlevel 1 goto :gagal_ps
+
+if exist "%WORK%" rmdir /s /q "%WORK%"
+mkdir "%WORK%" || goto :gagal_folder
+
+echo [1/6] Memeriksa versi terbaru...
+curl -fsSL --retry 3 -o "%WORK%\update.json" "%UPDATE_JSON_URL%"
+if errorlevel 1 goto :gagal_unduh_info
+
+set "VER="
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%WORK%\update.json' | ConvertFrom-Json).version"`) do set "VER=%%a"
+set "SHA_EXPECTED="
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%WORK%\update.json' | ConvertFrom-Json).sha256"`) do set "SHA_EXPECTED=%%a"
+if not defined VER goto :gagal_info
+if not defined SHA_EXPECTED goto :gagal_info
+echo Versi terbaru: %VER%
+
+set "INSTALLED_VER="
+if exist "%INSTALL_DIR%\manifest.json" (
+  for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json).version"`) do set "INSTALLED_VER=%%a"
+)
+if defined INSTALLED_VER (
+  echo Versi terpasang: %INSTALLED_VER%
+  if "%INSTALLED_VER%"=="%VER%" goto :sudah_terbaru
+) else (
+  echo Belum ada instalasi di: %INSTALL_DIR%
+)
+
+echo [2/6] Mengunduh Lacostanostra v%VER%...
+curl -fsSL --retry 3 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
+if errorlevel 1 goto :gagal_unduh_zip
+
+echo [3/6] Memverifikasi file...
+set "HASH="
+for /f "skip=1 delims=" %%a in ('certutil -hashfile "%WORK%\Lacostanostra.zip" SHA256') do if not defined HASH set "HASH=%%a"
+set "HASH=%HASH: =%"
+if /i not "%HASH%"=="%SHA_EXPECTED%" goto :gagal_hash
+
+echo [4/6] Membuka paket...
+mkdir "%WORK%\extract" || goto :gagal_folder
+tar -xf "%WORK%\Lacostanostra.zip" -C "%WORK%\extract"
+if errorlevel 1 goto :gagal_ekstrak
+if not exist "%WORK%\extract\manifest.json" goto :gagal_ekstrak
+
+echo [5/6] Membackup folder lama (bila ada)...
+if not exist "%INSTALL_DIR%" goto :pasang_baru
+set "TS="
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"`) do set "TS=%%a"
+if not exist "%BACKUP_ROOT%" mkdir "%BACKUP_ROOT%"
+set "BACKUP_DIR=%BACKUP_ROOT%\backup-%TS%"
+mkdir "%BACKUP_DIR%" || goto :gagal_folder
+robocopy "%INSTALL_DIR%" "%BACKUP_DIR%" /E /R:2 /W:1 /NFL /NDL /NJH /NJS >nul
+if errorlevel 8 goto :gagal_backup
+echo Backup tersimpan di: %BACKUP_DIR%
+powershell -NoProfile -Command "Get-ChildItem '%BACKUP_ROOT%' -Directory | Sort-Object LastWriteTime -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force" >nul 2>&1
+
+:pasang_baru
+echo [6/6] Memasang versi %VER%...
+if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%" || goto :gagal_pasang
+robocopy "%WORK%\extract" "%INSTALL_DIR%" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS >nul
+if errorlevel 8 goto :gagal_pasang
+
+set "FINAL_VER="
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json).version"`) do set "FINAL_VER=%%a"
+if not "%FINAL_VER%"=="%VER%" goto :gagal_pasang
+
+echo.
+echo ============================================
+echo   SELESAI. Lacostanostra v%VER% terpasang.
+echo   Langkah terakhir di Chrome:
+echo   1. Buka chrome://extensions
+echo   2. Cari Lacostanostra, klik tombol Reload
+echo      (ikon panah melingkar biru)
+echo ============================================
+echo.
+if exist "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" (
+  start "" "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" "chrome://extensions"
+) else (
+  start "" "chrome://extensions"
+)
+pause
+exit /b 0
+
+:sudah_terbaru
+echo.
+echo Lacostanostra sudah versi %VER%, tidak ada yang perlu diubah.
+pause
+exit /b 0
+
+:gagal_curl
+echo GAGAL: curl tidak ditemukan. Windows butuh "curl" bawaan Windows 10/11. Perbarui Windows lalu coba lagi.
+goto :gagal_akhir
+:gagal_tar
+echo GAGAL: tar tidak ditemukan. Windows butuh "tar" bawaan Windows 10/11. Perbarui Windows lalu coba lagi.
+goto :gagal_akhir
+:gagal_ps
+echo GAGAL: PowerShell tidak ditemukan. Installer ini membutuhkan PowerShell bawaan Windows.
+goto :gagal_akhir
+:gagal_folder
+echo GAGAL: tidak bisa membuat folder kerja. Periksa izin folder Anda.
+goto :gagal_akhir
+:gagal_unduh_info
+echo GAGAL: tidak bisa mengambil info versi terbaru. Periksa koneksi internet lalu coba lagi.
+goto :gagal_akhir
+:gagal_info
+echo GAGAL: file info versi (update.json) tidak valid.
+goto :gagal_akhir
+:gagal_unduh_zip
+echo GAGAL: unduhan paket Lacostanostra gagal. Periksa koneksi internet lalu coba lagi. Folder lama tidak diubah.
+goto :gagal_akhir
+:gagal_hash
+echo GAGAL: verifikasi file gagal (hash tidak cocok). Unduhan dibatalkan dan folder lama tidak diubah. Coba lagi nanti.
+goto :gagal_akhir
+:gagal_ekstrak
+echo GAGAL: paket tidak bisa dibuka. Folder lama tidak diubah. Coba lagi nanti.
+goto :gagal_akhir
+:gagal_backup
+echo GAGAL: backup folder lama gagal. Pemasangan dibatalkan, folder lama tidak diubah.
+goto :gagal_akhir
+:gagal_pasang
+echo GAGAL: pemasangan gagal. Tutup Chrome dahulu, lalu jalankan installer ini sekali lagi.
+if defined BACKUP_DIR echo Folder lama tersedia di backup: %BACKUP_DIR%
+goto :gagal_akhir
+
+:gagal_akhir
+echo.
+echo Folder ekstensi lama tidak diubah (kecuali bila pesan di atas menyebut backup).
+pause
+exit /b 1

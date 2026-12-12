@@ -17,6 +17,10 @@ Repo ini adalah server update sederhana untuk para user:
 | `update.json` | Versi terbaru + URL ZIP + hash SHA-256 + catatan rilis |
 | `installer/` | Installer satu-klik Windows (`.bat`) dan macOS (`.command`) untuk user |
 
+## Installer satu-klik
+
+Unduh **`Lacostanostra-Installer.zip`** dari Release terbaru (berisi `Install-Lacostanostra.bat` untuk Windows, `Install-Lacostanostra.command` untuk macOS, dan `PANDUAN-UPDATE.txt`), ekstrak, lalu jalankan installer sesuai OS kamu. Installer memeriksa `update.json`, mengunduh ZIP terbaru dari URL stabil di atas, memverifikasi SHA-256, membackup folder ekstensi lama, memasangnya ke `Documents/Lacostanostra`, lalu membuka `chrome://extensions` untuk klik Reload terakhir.
+
 ## Cara update (untuk user)
 
 1. Jalankan installer (`Install-Lacostanostra.bat` di Windows / `Install-Lacostanostra.command` di Mac) — script memeriksa versi, mengunduh ZIP terbaru, memverifikasi hash, membackup folder lama, lalu menggantinya.

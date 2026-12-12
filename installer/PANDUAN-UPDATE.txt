@@ -1,0 +1,45 @@
+PANDUAN UPDATE LACOSTANOSTRA
+============================
+
+File ini berisi installer satu-klik. Jalankan SEKALI setiap ada pengumuman
+versi baru. Installer otomatis mengambil versi terbaru dari server,
+memverifikasi file, membackup folder lama, lalu memasang versi baru.
+Data kamu (akun, Pass, Notes, daftar WordFinder, dll.) AMAN, tidak hilang.
+Folder lama dibackup di Documents\Lacostanostra-backups (Windows) /
+Documents/Lacostanostra-backups (Mac).
+
+WINDOWS
+-------
+1. Ekstrak ZIP ini ke mana saja (mis. Desktop).
+2. Double-click Install-Lacostanostra.bat.
+3. Bila muncul peringatan Windows SmartScreen:
+   klik "More info" lalu "Run anyway". Ini normal untuk file baru.
+4. Tunggu sampai tertulis SELESAI. Chrome akan terbuka di chrome://extensions.
+5. Pada kartu Lacostanostra, klik tombol Reload (ikon panah melingkar biru).
+6. Selesai. Tutup jendela hitam installer dengan Enter.
+
+MAC
+---
+1. Ekstrak ZIP ini ke mana saja (mis. Desktop).
+2. Double-click Install-Lacostanostra.command.
+3. Bila macOS menolak membukanya ("tidak dapat dibuka" / unidentified developer):
+   klik kanan file tersebut -> Open -> Open. Cara lain: buka Terminal lalu
+   jalankan: xattr -dr com.apple.quarantine <file .command>
+   setelah itu double-click lagi.
+4. Tunggu sampai tertulis SELESAI. Chrome akan terbuka di chrome://extensions.
+5. Pada kartu Lacostanostra, klik tombol Reload (ikon panah melingkar biru).
+6. Selesai. Tekan Enter pada jendela Terminal untuk menutup.
+
+BILA GAGAL
+----------
+- "GAGAL: verifikasi file" / unduhan gagal: periksa koneksi internet, lalu
+  jalankan installer lagi. Folder lama tidak diubah saat unduhan gagal.
+- Pemasangan gagal: tutup Chrome dahulu, lalu jalankan installer sekali lagi.
+- Folder ekstensi terpasang di:
+  Windows: Documents\Lacostanostra
+  Mac:     Documents/Lacostanostra
+  Di chrome://extensions, pastikan Lacostanostra yang dimuat adalah folder
+  tersebut. Bila dulu kamu memuat dari folder lain (mis. Downloads), hapus
+  entri lama itu lalu pilih "Load unpacked" ke folder di atas — data kamu
+  tetap tersimpan karena identitas ekstensinya sama.
+- Butuh bantuan? Teruskan pesan error yang tampil di jendela installer.

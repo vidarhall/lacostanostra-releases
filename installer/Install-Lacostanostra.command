@@ -61,6 +61,7 @@ else
   echo "Belum ada instalasi di: $INSTALL_DIR"
 fi
 
+ZIP_URL="${ZIP_URL}?v=${VER}"
 echo "[2/6] Mengunduh Lacostanostra v$VER..."
 curl -fsSL --retry 3 -o "$WORK/Lacostanostra.zip" "$ZIP_URL" || fail "Unduhan paket Lacostanostra gagal. Periksa koneksi internet lalu coba lagi. Folder lama tidak diubah."
 

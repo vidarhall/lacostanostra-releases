@@ -46,6 +46,7 @@ if defined INSTALLED_VER (
   echo Belum ada instalasi di: %INSTALL_DIR%
 )
 
+set "ZIP_URL=%ZIP_URL%?v=%VER%"
 echo [2/6] Mengunduh Lacostanostra v%VER%...
 curl -fsSL --retry 3 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
 if errorlevel 1 goto :gagal_unduh_zip

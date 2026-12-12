@@ -106,6 +106,11 @@ echo "  1. Buka chrome://extensions"
 echo "  2. Cari Lacostanostra, klik tombol Reload"
 echo "     (ikon panah melingkar biru)"
 echo "============================================"
+echo "Catatan folder: ekstensi terpasang di $INSTALL_DIR"
+echo "Bila Chrome menampilkan error/ganda karena folder lama di tempat lain:"
+echo "hapus entri lama di chrome://extensions, lalu Load unpacked folder itu."
+echo "Data kamu tetap sama (ID ekstensi sama di folder mana pun)."
+echo ""
 echo ""
 
 if [ -z "${LACOSTA_SKIP_OPEN:-}" ]; then

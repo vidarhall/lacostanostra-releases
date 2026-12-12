@@ -93,6 +93,11 @@ echo   2. Cari Lacostanostra, klik tombol Reload
 echo      (ikon panah melingkar biru)
 echo ============================================
 echo.
+echo Catatan folder: ekstensi terpasang di %INSTALL_DIR%
+echo Bila Chrome menampilkan error/ganda karena folder lama di tempat lain:
+echo hapus entri lama di chrome://extensions, lalu Load unpacked folder itu.
+echo Data kamu tetap sama (ID ekstensi sama di folder mana pun).
+echo.
 if exist "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" (
   start "" "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" "chrome://extensions"
 ) else (

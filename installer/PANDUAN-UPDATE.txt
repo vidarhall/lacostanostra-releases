@@ -37,6 +37,19 @@ MAC
 5. Pada kartu Lacostanostra, klik tombol Reload (ikon panah melingkar biru).
 6. Selesai. Tekan Enter pada jendela Terminal untuk menutup.
 
+BILA FOLDER EKSTENSI BERPINDAH LOKASI
+------------------------------------
+Installer selalu memasang ke Documents\Lacostanostra (Windows) /
+Documents/Lacostanostra (Mac), tidak peduli folder lama kamu ada di mana
+(mis. Downloads atau Desktop). ID ekstensi tetap SAMA di folder mana pun
+karena terikat pada file ekstensi, jadi data kamu (login, Pass, Notes,
+WordFinder) tidak hilang saat pindah.
+Di chrome://extensions, bila muncul error "extension path does not exist"
+atau entri ganda:
+1. Hapus (Remove) entri Lacostanostra yang lama/error.
+2. Klik Load unpacked, pilih folder Documents\Lacostanostra.
+Jangan memuat kedua folder sekaligus.
+
 BILA GAGAL
 ----------
 - "GAGAL: verifikasi file" / unduhan gagal: periksa koneksi internet, lalu

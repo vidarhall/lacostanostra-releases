@@ -24,7 +24,11 @@ if exist "%WORK%" rmdir /s /q "%WORK%"
 mkdir "%WORK%" || goto :gagal_folder
 
 echo [1/6] Memeriksa versi terbaru...
-curl -fsSL --retry 3 -o "%WORK%\update.json" "%UPDATE_JSON_URL%"
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "%UPDATE_JSON_URL%"
+if errorlevel 1 (
+  echo Server utama gagal, mencoba server cadangan...
+  curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "https://cdn.jsdelivr.net/gh/vidarhall/lacostanostra-releases@main/update.json"
+)
 if errorlevel 1 goto :gagal_unduh_info
 
 set "VER="
@@ -48,7 +52,11 @@ if defined INSTALLED_VER (
 
 set "ZIP_URL=%ZIP_URL%?v=%VER%"
 echo [2/6] Mengunduh Lacostanostra v%VER%...
-curl -fsSL --retry 3 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
+if errorlevel 1 (
+  echo Unduhan utama gagal, mencoba URL versi langsung...
+  curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "https://github.com/vidarhall/lacostanostra-releases/releases/download/v%VER%/Lacostanostra.zip?v=%VER%"
+)
 if errorlevel 1 goto :gagal_unduh_zip
 
 echo [3/6] Memverifikasi file...
@@ -130,13 +138,16 @@ goto :gagal_akhir
 echo GAGAL: tidak bisa membuat folder kerja. Periksa izin folder Anda.
 goto :gagal_akhir
 :gagal_unduh_info
-echo GAGAL: tidak bisa mengambil info versi terbaru. Periksa koneksi internet lalu coba lagi.
+echo GAGAL: tidak bisa mengambil info versi terbaru. Periksa koneksi internet
+echo (atau coba jaringan lain/hotspot HP, atau matikan VPN/proxy/antivirus
+echo yang memblokir githubusercontent.com), lalu coba lagi.
 goto :gagal_akhir
 :gagal_info
 echo GAGAL: file info versi (update.json) tidak valid.
 goto :gagal_akhir
 :gagal_unduh_zip
-echo GAGAL: unduhan paket Lacostanostra gagal. Periksa koneksi internet lalu coba lagi. Folder lama tidak diubah.
+echo GAGAL: unduhan paket Lacostanostra gagal. Periksa koneksi internet
+echo (atau coba jaringan lain/hotspot HP), lalu coba lagi. Folder lama tidak diubah.
 goto :gagal_akhir
 :gagal_hash
 echo GAGAL: verifikasi file gagal (hash tidak cocok). Unduhan dibatalkan dan folder lama tidak diubah. Coba lagi nanti.

@@ -6,6 +6,7 @@
 set -u
 
 UPDATE_JSON_URL="https://raw.githubusercontent.com/vidarhall/lacostanostra-releases/main/update.json"
+UPDATE_JSON_FALLBACK_URL="https://cdn.jsdelivr.net/gh/vidarhall/lacostanostra-releases@main/update.json"
 ZIP_URL="https://github.com/vidarhall/lacostanostra-releases/releases/latest/download/Lacostanostra.zip"
 INSTALL_DIR="$HOME/Documents/Lacostanostra"
 BACKUP_ROOT="$HOME/Documents/Lacostanostra-backups"
@@ -22,6 +23,21 @@ fail() {
   exit 1
 }
 
+download_with_fallback() {
+  # $1 = output file, $2 = primary URL, $3 = optional fallback URL.
+  # Retries hard: TLS resets ("Broken pipe") happen on some ISPs/VPNs and a
+  # plain --retry 3 does not always ride through them.
+  local out="$1" primary="$2" fallback="${3:-}"
+  if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$primary"; then
+    return 0
+  fi
+  if [ -n "$fallback" ]; then
+    echo "Server utama gagal, mencoba server cadangan..."
+    curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$fallback" && return 0
+  fi
+  return 1
+}
+
 echo "============================================"
 echo "  Update Lacostanostra (macOS)"
 echo "============================================"
@@ -32,7 +48,7 @@ for tool in curl unzip shasum; do
 done
 
 echo "[1/6] Memeriksa versi terbaru..."
-curl -fsSL --retry 3 -o "$WORK/update.json" "$UPDATE_JSON_URL" || fail "Tidak bisa mengambil info versi terbaru. Periksa koneksi internet lalu coba lagi."
+download_with_fallback "$WORK/update.json" "$UPDATE_JSON_URL" "$UPDATE_JSON_FALLBACK_URL" || fail "Tidak bisa mengambil info versi terbaru. Periksa koneksi internet (atau coba jaringan lain/hotspot HP, atau matikan VPN/proxy/antivirus yang memblokir githubusercontent.com), lalu coba lagi."
 
 extract_json_string() {
   # $1 = key, $2 = file
@@ -61,9 +77,9 @@ else
   echo "Belum ada instalasi di: $INSTALL_DIR"
 fi
 
-ZIP_URL="${ZIP_URL}?v=${VER}"
+ZIP_VERSIONED_URL="https://github.com/vidarhall/lacostanostra-releases/releases/download/v${VER}/Lacostanostra.zip?v=${VER}"
 echo "[2/6] Mengunduh Lacostanostra v$VER..."
-curl -fsSL --retry 3 -o "$WORK/Lacostanostra.zip" "$ZIP_URL" || fail "Unduhan paket Lacostanostra gagal. Periksa koneksi internet lalu coba lagi. Folder lama tidak diubah."
+download_with_fallback "$WORK/Lacostanostra.zip" "${ZIP_URL}?v=${VER}" "$ZIP_VERSIONED_URL" || fail "Unduhan paket Lacostanostra gagal. Periksa koneksi internet (atau coba jaringan lain/hotspot HP), lalu coba lagi. Folder lama tidak diubah."
 
 echo "[3/6] Memverifikasi file..."
 ACTUAL_HASH="$(shasum -a 256 "$WORK/Lacostanostra.zip" | awk '{print $1}')"

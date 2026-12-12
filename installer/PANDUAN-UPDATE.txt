@@ -60,6 +60,12 @@ BILA GAGAL
 ----------
 - "GAGAL: verifikasi file" / unduhan gagal: periksa koneksi internet, lalu
   jalankan installer lagi. Folder lama tidak diubah saat unduhan gagal.
+- "curl: (35) Send failure: Broken pipe" / SSL connect error: koneksi ke
+  server GitHub diputus di tengah jalan oleh jaringan/VPN/proxy/antivirus.
+  Installer terbaru otomatis mencoba server cadangan (CDN jsDelivr untuk
+  update.json, URL versi langsung untuk ZIP) — bila masih gagal, coba
+  jaringan lain (mis. hotspot HP), matikan sementara VPN/proxy, lalu
+  jalankan installer lagi. Folder lama tidak diubah saat unduhan gagal.
 - Sudah update tapi versi masih lama: hampir pasti Chrome masih memuat
   folder lama. Lihat bagian "BILA FOLDER EKSTENSI BERPINDAH LOKASI" di
   atas — khusus pertama kali harus Remove entri lama lalu Load unpacked

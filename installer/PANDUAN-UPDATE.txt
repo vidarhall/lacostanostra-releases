@@ -37,23 +37,33 @@ MAC
 5. Pada kartu Lacostanostra, klik tombol Reload (ikon panah melingkar biru).
 6. Selesai. Tekan Enter pada jendela Terminal untuk menutup.
 
-BILA FOLDER EKSTENSI BERPINDAH LOKASI
-------------------------------------
-Installer selalu memasang ke Documents\Lacostanostra (Windows) /
-Documents/Lacostanostra (Mac), tidak peduli folder lama kamu ada di mana
-(mis. Downloads atau Desktop). ID ekstensi tetap SAMA di folder mana pun
-karena terikat pada file ekstensi, jadi data kamu (login, Pass, Notes,
-WordFinder) tidak hilang saat pindah.
-Di chrome://extensions, bila muncul error "extension path does not exist"
-atau entri ganda:
-1. Hapus (Remove) entri Lacostanostra yang lama/error.
-2. Klik Load unpacked, pilih folder Documents\Lacostanostra.
-Jangan memuat kedua folder sekaligus.
+BILA FOLDER EKSTENSI BERPINDAH LOKASI (PENTING, KHUSUS PERTAMA KALI)
+---------------------------------------------------------------------
+Installer selalu memasang versi terbaru ke:
+  Windows: Documents\Lacostanostra
+  Mac:     Documents/Lacostanostra
+tidak peduli folder lama kamu ada di mana (mis. Downloads atau Desktop).
+Chrome TIDAK otomatis berpindah folder. Bila ekstensi lama kamu dimuat
+dari folder lain, tombol Reload di chrome://extensions hanya memuat
+ulang VERSI LAMA dari folder lama itu — bukan versi baru di Documents.
+Jadi khusus pertama kali saja, setelah installer selesai:
+1. Di chrome://extensions, klik Remove pada Lacostanostra yang lama.
+2. Klik Load unpacked, pilih folder Documents\Lacostanostra di atas.
+3. Selesai — versi terbaru yang aktif.
+ID ekstensi tetap SAMA di folder mana pun (terikat pada file ekstensi),
+jadi data kamu (login, Pass, Notes, WordFinder) tidak hilang saat pindah.
+Setelah langkah pertama kali itu, update berikutnya cukup jalankan
+installer lalu klik Reload — Chrome sekarang membaca folder yang sama
+dengan yang diperbarui installer. Jangan memuat kedua folder sekaligus.
 
 BILA GAGAL
 ----------
 - "GAGAL: verifikasi file" / unduhan gagal: periksa koneksi internet, lalu
   jalankan installer lagi. Folder lama tidak diubah saat unduhan gagal.
+- Sudah update tapi versi masih lama: hampir pasti Chrome masih memuat
+  folder lama. Lihat bagian "BILA FOLDER EKSTENSI BERPINDAH LOKASI" di
+  atas — khusus pertama kali harus Remove entri lama lalu Load unpacked
+  ke Documents\Lacostanostra, setelah itu Reload saja cukup.
 - Pemasangan gagal: tutup Chrome dahulu, lalu jalankan installer sekali lagi.
 - Folder ekstensi terpasang di:
   Windows: Documents\Lacostanostra

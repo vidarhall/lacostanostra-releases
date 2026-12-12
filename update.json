@@ -1,6 +1,6 @@
 {
   "version": "7.41",
   "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.41/Lacostanostra.zip",
-  "sha256": "d4a9a1750a59139d2aaa773fa9037962db9871c9824ca78ded4aef3e90ab4a0a",
+  "sha256": "ae527543d631538ca06202475a3c00beb8d195166505f699ed20d26931c526fc",
   "notes": "USER ONLINE satu daftar ala WhatsApp (badge unread, centang baca, Esc menutup chat, user offline tersembunyi setelah dibaca); form WORDFINDER 15 warna dengan SAVE/LOAD termasuk impor MultiFind; tema USER ONLINE/chat/Theme & Wallpaper diseragamkan Glassy dan Solid; khusus 66MX dialog System error otomatis tertutup; pengecekan versi di ekstensi memberi peringatan update dengan masa tenggang 3 hari dan melaporkan versi terpasang user ke admin; panel Admin tanpa ID ekstensi user dengan tombol modern dan tema Glassy/Solid yang seragam; kartu admin tanpa tombol Pass, dengan toggle Nonaktifkan Sementara untuk semua user aktif."
 }

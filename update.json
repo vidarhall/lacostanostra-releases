@@ -1,6 +1,6 @@
 {
-  "version": "7.51",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.51/Lacostanostra.zip",
-  "sha256": "adedde2cf5259031043eaad704e06b6ae82552ae880b159801d5059d027272f2",
-  "notes": "Tema pop-up chat kini mengikuti sidepanel (wallpaper, palet warna, Glass/Solid) dan berubah langsung saat tema diganti. Label tombol diganti menjadi Pop-up berbentuk pill. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.52",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.52/Lacostanostra.zip",
+  "sha256": "668772d6aac3702c5310d229a338273d3fa8478f600eb4fd14a1e0492ffd0b6a",
+  "notes": "Badge unread grup tidak lagi muncul setelah kamu mengirim pesan sendiri (sebelumnya pesan sendiri terhitung belum dibaca). Nada pesan masuk grup di pop-up kini juga berbunyi dari daftar chat saat pop-up fokus. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

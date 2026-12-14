@@ -1,6 +1,6 @@
 {
-  "version": "7.56",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.56/Lacostanostra.zip",
-  "sha256": "fd9e150de17dfc8045a6ae497c273af40897f7adb37b69a421bade48371ab08f",
-  "notes": "Backup otomatis kini senyap di penyimpanan browser dan diperbarui tiap 3 menit — tidak ada lagi download yang terlihat selama bekerja. Pulihkan kapan saja lewat tombol Restore di menu akun. Perbaikan pembersihan salinan cloud Pass setelah migrasi lokal. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.57",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.57/Lacostanostra.zip",
+  "sha256": "2550b5cb35adfd69eb5055eb4b5beb3aac65fe424fc71592262c828660b9f781",
+  "notes": "Daftar online kembali akurat tanpa error: status online ditulis tiap 5 menit selama panel terbuka (jendela online 12 menit) — hemat dibanding cara lama. Wordfinder lebih cepat merespons popup (highlight nyaris seketika, sebelumnya terasa delay ±1 detik di Membership Overview). Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

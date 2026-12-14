@@ -1,6 +1,6 @@
 {
-  "version": "7.45",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.45/Lacostanostra.zip",
-  "sha256": "c50562d939ad770a2fa37f8fac9cc1ac24490dff9ac820b91c37a996f445ce8b",
-  "notes": "Daftar chat USER ONLINE: user online selalu di atas user offline (di dalam kelompok tetap belum dibaca lalu terbaru); tanda kehadiran di avatar kini bulat hijau untuk online dan bulat merah untuk offline, termasuk di header ruang chat. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.46",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.46/Lacostanostra.zip",
+  "sha256": "d1dd413fd329ae4c6d4f1dcf5a44c8d1ea6b9f9256894bfc6fc0d17626dc6994",
+  "notes": "Baru: grup chat Waka Waka Land untuk semua user approved — baris grup selalu paling atas di daftar chat dengan preview pesan terakhir dan badge belum dibaca; semua user approved otomatis anggota, pending/rejected/dinonaktifkan sementara otomatis tidak bisa membaca atau mengirim; nama pengirim tampil di setiap pesan grup (admin tampil sebagai vidar); grup tidak dapat dihapus. Catatan: rules Firestore terbaru harus diterbitkan admin ke Firebase Console sebelum grup bisa dipakai. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

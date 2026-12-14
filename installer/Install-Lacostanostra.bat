@@ -45,11 +45,13 @@ if errorlevel 1 goto :gagal_unduh_info
 set "VER="
 set "SHA_EXPECTED="
 rem PowerShell menulis vals.bat berisi perintah set, lalu di-call. Script-nya
-rem ditulis sebagai file .ps1 terpisah (bukan -Command satu baris berkutip
-rem bertumpuk) dan tanpa for /f usebackq ber-path, supaya aman untuk path
-rem yang mengandung backtick/spasi dari username Windows.
-> "%WORK%\vals.ps1" echo $j = Get-Content -Raw '%WORK%\update.json' ^| ConvertFrom-Json
->> "%WORK%\vals.ps1" echo @('set "VER=' + $j.version + '"', 'set "SHA_EXPECTED=' + $j.sha256 + '"') ^| Set-Content -Path '%WORK%\vals.bat'
+rem ditulis sebagai file .ps1 terpisah dan path-nya dilewatkan lewat
+rem environment variable (tanpa kutip sama sekali), supaya aman untuk path
+rem yang mengandung apostrof/backtick/spasi dari username Windows.
+set "LACOSTA_JSON=%WORK%\update.json"
+set "LACOSTA_VALS=%WORK%\vals.bat"
+> "%WORK%\vals.ps1" echo $j = Get-Content -Raw $env:LACOSTA_JSON ^| ConvertFrom-Json
+>> "%WORK%\vals.ps1" echo @('set "VER=' + $j.version + '"', 'set "SHA_EXPECTED=' + $j.sha256 + '"') ^| Set-Content -Path $env:LACOSTA_VALS
 powershell -NoProfile -ExecutionPolicy Bypass -File "%WORK%\vals.ps1"
 if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 if not defined VER goto :gagal_info
@@ -58,8 +60,10 @@ echo Versi terbaru: %VER%
 
 set "INSTALLED_VER="
 if exist "%INSTALL_DIR%\manifest.json" (
-  > "%WORK%\vals.ps1" echo $j = Get-Content -Raw '%INSTALL_DIR%\manifest.json' ^| ConvertFrom-Json
-  >> "%WORK%\vals.ps1" echo @^('set "INSTALLED_VER=' + $j.version + '"'^) ^| Set-Content -Path '%WORK%\vals.bat'
+  set "LACOSTA_JSON=%INSTALL_DIR%\manifest.json"
+  set "LACOSTA_VALS=%WORK%\vals.bat"
+  > "%WORK%\vals.ps1" echo $j = Get-Content -Raw $env:LACOSTA_JSON ^| ConvertFrom-Json
+  >> "%WORK%\vals.ps1" echo @^('set "INSTALLED_VER=' + $j.version + '"'^) ^| Set-Content -Path $env:LACOSTA_VALS
   powershell -NoProfile -ExecutionPolicy Bypass -File "%WORK%\vals.ps1"
   if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 )
@@ -110,8 +114,10 @@ robocopy "%WORK%\extract" "%INSTALL_DIR%" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS >nu
 if errorlevel 8 goto :gagal_pasang
 
 set "FINAL_VER="
-> "%WORK%\vals.ps1" echo $j = Get-Content -Raw '%INSTALL_DIR%\manifest.json' ^| ConvertFrom-Json
->> "%WORK%\vals.ps1" echo @('set "FINAL_VER=' + $j.version + '"') ^| Set-Content -Path '%WORK%\vals.bat'
+set "LACOSTA_JSON=%INSTALL_DIR%\manifest.json"
+set "LACOSTA_VALS=%WORK%\vals.bat"
+> "%WORK%\vals.ps1" echo $j = Get-Content -Raw $env:LACOSTA_JSON ^| ConvertFrom-Json
+>> "%WORK%\vals.ps1" echo @('set "FINAL_VER=' + $j.version + '"') ^| Set-Content -Path $env:LACOSTA_VALS
 powershell -NoProfile -ExecutionPolicy Bypass -File "%WORK%\vals.ps1"
 if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 if not "%FINAL_VER%"=="%VER%" goto :gagal_pasang

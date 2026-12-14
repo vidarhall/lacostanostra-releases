@@ -1,6 +1,6 @@
 {
-  "version": "7.55",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.55/Lacostanostra.zip",
-  "sha256": "504472ea07eb927ecf1f147480bcafb6f3ae20472dd8286ec54a5579883c1293",
-  "notes": "Data Pass/Break/Notes/Shift/Quick Login sekarang mandiri di perangkat: pertama dibuka data server ditarik dulu (tidak ada yang ter-reset), lalu mode lokal aktif dan salinan server dihapus. Backup otomatis ke Downloads/lacostanostra/lacostanostra-backup.json + tombol Backup/Import di menu akun. CSV harian tetap terunduh otomatis. Presence hanya saat login/klik Refresh. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.56",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.56/Lacostanostra.zip",
+  "sha256": "fd9e150de17dfc8045a6ae497c273af40897f7adb37b69a421bade48371ab08f",
+  "notes": "Backup otomatis kini senyap di penyimpanan browser dan diperbarui tiap 3 menit — tidak ada lagi download yang terlihat selama bekerja. Pulihkan kapan saja lewat tombol Restore di menu akun. Perbaikan pembersihan salinan cloud Pass setelah migrasi lokal. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

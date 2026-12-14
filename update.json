@@ -1,6 +1,6 @@
 {
-  "version": "7.49",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.49/Lacostanostra.zip",
-  "sha256": "b2d62d4c00d382ff2138685410c966e9064af53bf8e5411314900418609e88ab",
-  "notes": "Grup chat Waka Waka Land aktif kembali. Jendela chat mandiri kini punya status online/offline, pemilih emoticon, dan tampilan/fitur yang sama dengan sidepanel. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.50",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.50/Lacostanostra.zip",
+  "sha256": "1052193f0ed21adf5565ed2894ac861008f503bc1b3f7f915db980378e245816",
+  "notes": "Error jaringan sesaat (auth/network-request-failed) tidak lagi muncul di halaman Errors; nama profil tersimpan dipakai dan percobaan diulang otomatis. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

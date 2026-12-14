@@ -1,6 +1,6 @@
 {
-  "version": "7.46",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.46/Lacostanostra.zip",
-  "sha256": "d1dd413fd329ae4c6d4f1dcf5a44c8d1ea6b9f9256894bfc6fc0d17626dc6994",
-  "notes": "Baru: grup chat Waka Waka Land untuk semua user approved — baris grup selalu paling atas di daftar chat dengan preview pesan terakhir dan badge belum dibaca; semua user approved otomatis anggota, pending/rejected/dinonaktifkan sementara otomatis tidak bisa membaca atau mengirim; nama pengirim tampil di setiap pesan grup (admin tampil sebagai vidar); grup tidak dapat dihapus. Catatan: rules Firestore terbaru harus diterbitkan admin ke Firebase Console sebelum grup bisa dipakai. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.47",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.47/Lacostanostra.zip",
+  "sha256": "aeff4829863c0eec40aa3b9a056ef63ade1b19c89224d161141ecc41e394f6d2",
+  "notes": "Perbaikan error sinkronisasi Pass \"expiredRemotePass is not defined\" sejak v7.44: data sebenarnya sudah masuk ke server, tetapi penanda sinkronisasi dan penyelarasan data lokal terlewat sehingga status tampil error. Setelah update, sinkronisasi normal lagi dan data lokal menyesuaikan otomatis pada push berikutnya. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

@@ -1,6 +1,6 @@
 {
-  "version": "7.53",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.53/Lacostanostra.zip",
-  "sha256": "5b0142a7b221a149ec64fd167770cbf3b9e3951a6f57637ebae6ee2c23829de4",
-  "notes": "Centang dua chat pribadi kini berubah biru langsung saat lawan bicara membaca, walau tidak membalas (sidepanel dan pop-up). Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.54",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.54/Lacostanostra.zip",
+  "sha256": "63f0e43508ed471fe86c0ab5477c4e73492ce5733e54866ec4d535a8e88b14fd",
+  "notes": "Badge angka di tombol Team tidak lagi nyangkut setelah grup dibaca dari pop-up: sidepanel dan pop-up kini memantau penanda baca grup dan menghitung ulang badge seketika. Badge yang sudah nyangkut hilang sendiri setelah update. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

@@ -8,6 +8,20 @@ Data kamu (akun, Pass, Notes, daftar WordFinder, dll.) AMAN, tidak hilang.
 Folder lama dibackup di Documents\Lacostanostra-backups (Windows) /
 Documents/Lacostanostra-backups (Mac).
 
+LETAK FOLDER EKSTENSI (PENTING, BEDA PC BEDA LOKASI)
+Installer mencetak "Folder tujuan pemasangan" di awal proses dan path
+lengkap "Folder ekstensi terpasang di:" saat selesai. Path itu selalu di
+dalam folder Documents milik AKUN YANG MENJALANKAN INSTALLER:
+- Windows: Documents\<nama akun>\Lacostanostra — bila Documents kamu
+  ter-redirect (OneDrive/perusahaan), path yang dicetak mengikuti lokasi
+  Documents yang sebenarnya.
+- Mac: /Users/<nama akun>/Documents/Lacostanostra.
+Jadi di satu PC yang sama, menjalankan installer sebagai user biasa vs
+Administrator akan memasang ke Documents yang BERBEDA. Bila Chrome kamu
+dipakai dari akun lain, jalankan installer dari akun yang sama dengan
+Chrome — atau arahkan Load unpacked persis ke path yang dicetak installer
+di pesan SELESAI.
+
 WINDOWS
 -------
 1. Ekstrak ZIP ini ke mana saja (mis. Desktop).
@@ -39,10 +53,14 @@ MAC
 
 BILA FOLDER EKSTENSI BERPINDAH LOKASI (PENTING, KHUSUS PERTAMA KALI)
 ---------------------------------------------------------------------
-Installer selalu memasang versi terbaru ke:
-  Windows: Documents\Lacostanostra
-  Mac:     Documents/Lacostanostra
+Installer selalu memasang versi terbaru ke folder tujuan yang dicetak di
+awal proses ("Folder tujuan pemasangan:") dan diulangi besar-besar saat
+selesai ("Folder ekstensi terpasang di:"). Biasanya:
+  Windows: Documents\Lacostanostra milik akun yang menjalankan installer
+  Mac:     Documents/Lacostanostra milik akun yang menjalankan installer
 tidak peduli folder lama kamu ada di mana (mis. Downloads atau Desktop).
+Catat path persis yang dicetak installer — itulah yang dipilih pada
+Load unpacked di langkah 2 di bawah.
 Chrome TIDAK otomatis berpindah folder. Bila ekstensi lama kamu dimuat
 dari folder lain, tombol Reload di chrome://extensions hanya memuat
 ulang VERSI LAMA dari folder lama itu — bukan versi baru di Documents.
@@ -71,11 +89,12 @@ BILA GAGAL
   atas — khusus pertama kali harus Remove entri lama lalu Load unpacked
   ke Documents\Lacostanostra, setelah itu Reload saja cukup.
 - Pemasangan gagal: tutup Chrome dahulu, lalu jalankan installer sekali lagi.
-- Folder ekstensi terpasang di:
-  Windows: Documents\Lacostanostra
-  Mac:     Documents/Lacostanostra
+- Folder ekstensi terpasang di: path yang dicetak installer pada pesan
+  SELESAI ("Folder ekstensi terpasang di: ..."), selalu di dalam folder
+  Documents milik akun yang menjalankan installer (user biasa vs
+  Administrator bisa berbeda lokasi di PC yang sama).
   Di chrome://extensions, pastikan Lacostanostra yang dimuat adalah folder
   tersebut. Bila dulu kamu memuat dari folder lain (mis. Downloads), hapus
-  entri lama itu lalu pilih "Load unpacked" ke folder di atas — data kamu
-  tetap tersimpan karena identitas ekstensinya sama.
+  entri lama itu lalu pilih "Load unpacked" ke path yang dicetak installer
+  — data kamu tetap tersimpan karena identitas ekstensinya sama.
 - Butuh bantuan? Teruskan pesan error yang tampil di jendela installer.

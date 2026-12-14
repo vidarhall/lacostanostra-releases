@@ -47,6 +47,9 @@ for tool in curl unzip shasum; do
   command -v "$tool" >/dev/null 2>&1 || fail "Perintah wajib '$tool' tidak ditemukan di Mac ini."
 done
 
+echo "Folder tujuan pemasangan: $INSTALL_DIR"
+echo ""
+
 echo "[1/6] Memeriksa versi terbaru..."
 download_with_fallback "$WORK/update.json" "$UPDATE_JSON_URL" "$UPDATE_JSON_FALLBACK_URL" || fail "Tidak bisa mengambil info versi terbaru. Periksa koneksi internet (atau coba jaringan lain/hotspot HP, atau matikan VPN/proxy/antivirus yang memblokir githubusercontent.com), lalu coba lagi."
 
@@ -70,6 +73,7 @@ if [ -n "$INSTALLED_VER" ]; then
   if [ "$INSTALLED_VER" = "$VER" ]; then
     echo ""
     echo "Lacostanostra sudah versi $VER, tidak ada yang perlu diubah."
+    echo "Folder ekstensi: $INSTALL_DIR"
     if [ -t 0 ]; then read -r -p "Tekan Enter untuk menutup..." _; fi
     exit 0
   fi
@@ -118,17 +122,21 @@ fi
 echo ""
 echo "============================================"
 echo "  SELESAI. Lacostanostra v$VER terpasang."
-echo "  Langkah terakhir di Chrome:"
+echo "============================================"
+echo ""
+echo "Folder ekstensi terpasang di:"
+echo "  $INSTALL_DIR"
+echo ""
+echo "Langkah terakhir di Chrome:"
 echo "  1. Buka chrome://extensions"
 echo "  2. Cari Lacostanostra, klik tombol Reload"
 echo "     (ikon panah melingkar biru)"
-echo "============================================"
+echo ""
 echo "PENTING - khusus pertama kali update:"
-echo "Versi baru terpasang di: $INSTALL_DIR"
 echo "Bila Chrome masih memakai folder lama (mis. Downloads), klik Reload"
 echo "saja TIDAK akan berpindah versi. Lakukan sekali ini:"
 echo "  1. Di chrome://extensions klik Remove pada Lacostanostra lama"
-echo "  2. Klik Load unpacked, pilih folder di atas"
+echo "  2. Klik Load unpacked, pilih folder di atas: $INSTALL_DIR"
 echo "Setelah itu update berikutnya cukup klik Reload setelah installer."
 echo "Data kamu tetap sama (ID ekstensi sama di folder mana pun)."
 echo ""

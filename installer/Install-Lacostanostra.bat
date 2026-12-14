@@ -20,6 +20,17 @@ if errorlevel 1 goto :gagal_tar
 where powershell >nul 2>&1
 if errorlevel 1 goto :gagal_ps
 
+rem Path Documents asli mengikuti akun yang menjalankan installer dan
+rem lokasi Documents sebenarnya (termasuk bila ter-redirect OneDrive).
+set "DOCS_DIR="
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "[Environment]::GetFolderPath('MyDocuments')"`) do set "DOCS_DIR=%%a"
+if defined DOCS_DIR (
+  set "INSTALL_DIR=%DOCS_DIR%\Lacostanostra"
+  set "BACKUP_ROOT=%DOCS_DIR%\Lacostanostra-backups"
+)
+echo Folder tujuan pemasangan: %INSTALL_DIR%
+echo.
+
 if exist "%WORK%" rmdir /s /q "%WORK%"
 mkdir "%WORK%" || goto :gagal_folder
 
@@ -96,18 +107,21 @@ if not "%FINAL_VER%"=="%VER%" goto :gagal_pasang
 echo.
 echo ============================================
 echo   SELESAI. Lacostanostra v%VER% terpasang.
-echo   Langkah terakhir di Chrome:
+echo ============================================
+echo.
+echo Folder ekstensi terpasang di:
+echo   %INSTALL_DIR%
+echo.
+echo Langkah terakhir di Chrome:
 echo   1. Buka chrome://extensions
 echo   2. Cari Lacostanostra, klik tombol Reload
 echo      (ikon panah melingkar biru)
-echo ============================================
 echo.
 echo PENTING - khusus pertama kali update:
-echo Versi baru terpasang di: %INSTALL_DIR%
 echo Bila Chrome masih memakai folder lama (mis. Downloads), klik Reload
 echo saja TIDAK akan berpindah versi. Lakukan sekali ini:
 echo   1. Di chrome://extensions klik Remove pada Lacostanostra lama
-echo   2. Klik Load unpacked, pilih folder di atas
+echo   2. Klik Load unpacked, pilih folder di atas: %INSTALL_DIR%
 echo Setelah itu update berikutnya cukup klik Reload setelah installer.
 echo Data kamu tetap sama (ID ekstensi sama di folder mana pun).
 echo.
@@ -122,6 +136,7 @@ exit /b 0
 :sudah_terbaru
 echo.
 echo Lacostanostra sudah versi %VER%, tidak ada yang perlu diubah.
+echo Folder ekstensi: %INSTALL_DIR%
 pause
 exit /b 0
 

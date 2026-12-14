@@ -1,6 +1,6 @@
 {
-  "version": "7.47",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.47/Lacostanostra.zip",
-  "sha256": "aeff4829863c0eec40aa3b9a056ef63ade1b19c89224d161141ecc41e394f6d2",
-  "notes": "Perbaikan error sinkronisasi Pass \"expiredRemotePass is not defined\" sejak v7.44: data sebenarnya sudah masuk ke server, tetapi penanda sinkronisasi dan penyelarasan data lokal terlewat sehingga status tampil error. Setelah update, sinkronisasi normal lagi dan data lokal menyesuaikan otomatis pada push berikutnya. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.48",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.48/Lacostanostra.zip",
+  "sha256": "26eadd7e8a57143d1d0a5592d70dbb60261cf247c3aea48d771b2fc7b4488528",
+  "notes": "Grup chat Waka Waka Land dinonaktifkan sementara: baris grup tidak tampil di daftar chat dan grup tidak dapat dibuka; data grup di server tidak dihapus. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

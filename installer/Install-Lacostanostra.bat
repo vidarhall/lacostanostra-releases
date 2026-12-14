@@ -43,16 +43,20 @@ if errorlevel 1 (
 if errorlevel 1 goto :gagal_unduh_info
 
 set "VER="
-for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%WORK%\update.json' | ConvertFrom-Json).version"`) do set "VER=%%a"
 set "SHA_EXPECTED="
-for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%WORK%\update.json' | ConvertFrom-Json).sha256"`) do set "SHA_EXPECTED=%%a"
+rem PowerShell menulis file .bat kecil berisi perintah set, lalu di-call.
+rem (Jangan pakai for /f usebackq dengan path di dalamnya: backtick pada
+rem path — mis. username Windows — akan memotong perintahnya di tengah.)
+powershell -NoProfile -Command "$j = Get-Content -Raw '%WORK%\update.json' | ConvertFrom-Json; @('set ' + [char]34 + 'VER=' + $j.version + [char]34, 'set ' + [char]34 + 'SHA_EXPECTED=' + $j.sha256 + [char]34) | Set-Content -Path '%WORK%\vals.bat'" >nul 2>&1
+if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 if not defined VER goto :gagal_info
 if not defined SHA_EXPECTED goto :gagal_info
 echo Versi terbaru: %VER%
 
 set "INSTALLED_VER="
 if exist "%INSTALL_DIR%\manifest.json" (
-  for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json).version"`) do set "INSTALLED_VER=%%a"
+  powershell -NoProfile -Command "$j = Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json; @('set ' + [char]34 + 'INSTALLED_VER=' + $j.version + [char]34) | Set-Content -Path '%WORK%\vals.bat'" >nul 2>&1
+  if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 )
 if defined INSTALLED_VER (
   echo Versi terpasang: %INSTALLED_VER%
@@ -101,7 +105,8 @@ robocopy "%WORK%\extract" "%INSTALL_DIR%" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS >nu
 if errorlevel 8 goto :gagal_pasang
 
 set "FINAL_VER="
-for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json).version"`) do set "FINAL_VER=%%a"
+powershell -NoProfile -Command "$j = Get-Content -Raw '%INSTALL_DIR%\manifest.json' | ConvertFrom-Json; @('set ' + [char]34 + 'FINAL_VER=' + $j.version + [char]34) | Set-Content -Path '%WORK%\vals.bat'" >nul 2>&1
+if exist "%WORK%\vals.bat" call "%WORK%\vals.bat"
 if not "%FINAL_VER%"=="%VER%" goto :gagal_pasang
 
 echo.

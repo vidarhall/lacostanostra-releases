@@ -1,6 +1,6 @@
 {
-  "version": "7.48",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.48/Lacostanostra.zip",
-  "sha256": "26eadd7e8a57143d1d0a5592d70dbb60261cf247c3aea48d771b2fc7b4488528",
-  "notes": "Grup chat Waka Waka Land dinonaktifkan sementara: baris grup tidak tampil di daftar chat dan grup tidak dapat dibuka; data grup di server tidak dihapus. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.49",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.49/Lacostanostra.zip",
+  "sha256": "b2d62d4c00d382ff2138685410c966e9064af53bf8e5411314900418609e88ab",
+  "notes": "Grup chat Waka Waka Land aktif kembali. Jendela chat mandiri kini punya status online/offline, pemilih emoticon, dan tampilan/fitur yang sama dengan sidepanel. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

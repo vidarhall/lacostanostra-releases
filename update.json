@@ -1,6 +1,6 @@
 {
-  "version": "7.43",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.43/Lacostanostra.zip",
-  "sha256": "33f4253451e55acbb3dc220680d710dde538bda39a8dc5cf0bba29a7dc893501",
-  "notes": "Panel Admin: tombol Nonaktifkan Sementara kini bisa dipakai kapan saja untuk user approved yang masa aktifnya masih berjalan, misalnya untuk pelanggaran aturan (sebelumnya hanya untuk masa aktif habis); tombol Nonaktifkan di daftar USER ONLINE/chat juga selalu tersedia untuk user approved yang belum dinonaktifkan. Chat USER ONLINE: font sedikit diperbesar (+1px) agar lebih mudah dibaca. Update lewat installer yang sudah kamu simpan."
+  "version": "7.44",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.44/Lacostanostra.zip",
+  "sha256": "dd8e037cc6178a5c1fb31937ce2432da298c8bcc8a835e31edb177e3b0f09cc6",
+  "notes": "Beban server dikurangi: status online di panel Admin kini dari presence yang diperbarui tiap menit, data sesi hanya tiap ±5 menit dan lebih jarang saat panel idle; presence otomatis kedaluwarsa 7 hari setelah terakhir aktif; arsip Pass harian di server dibatasi 90 hari terakhir; hapus user membersihkan presence-nya; sign-out langsung menghapus presence. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

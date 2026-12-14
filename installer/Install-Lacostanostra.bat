@@ -35,10 +35,10 @@ if exist "%WORK%" rmdir /s /q "%WORK%"
 mkdir "%WORK%" || goto :gagal_folder
 
 echo [1/6] Memeriksa versi terbaru...
-curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "%UPDATE_JSON_URL%"
+curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "%UPDATE_JSON_URL%"
 if errorlevel 1 (
   echo Server utama gagal, mencoba server cadangan...
-  curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "https://cdn.jsdelivr.net/gh/vidarhall/lacostanostra-releases@main/update.json"
+  curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\update.json" "https://cdn.jsdelivr.net/gh/vidarhall/lacostanostra-releases@main/update.json"
 )
 if errorlevel 1 goto :gagal_unduh_info
 
@@ -63,10 +63,10 @@ if defined INSTALLED_VER (
 
 set "ZIP_URL=%ZIP_URL%?v=%VER%"
 echo [2/6] Mengunduh Lacostanostra v%VER%...
-curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
+curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "%ZIP_URL%"
 if errorlevel 1 (
   echo Unduhan utama gagal, mencoba URL versi langsung...
-  curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "https://github.com/vidarhall/lacostanostra-releases/releases/download/v%VER%/Lacostanostra.zip?v=%VER%"
+  curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "%WORK%\Lacostanostra.zip" "https://github.com/vidarhall/lacostanostra-releases/releases/download/v%VER%/Lacostanostra.zip?v=%VER%"
 )
 if errorlevel 1 goto :gagal_unduh_zip
 

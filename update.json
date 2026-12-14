@@ -1,6 +1,6 @@
 {
-  "version": "7.52",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.52/Lacostanostra.zip",
-  "sha256": "668772d6aac3702c5310d229a338273d3fa8478f600eb4fd14a1e0492ffd0b6a",
-  "notes": "Badge unread grup tidak lagi muncul setelah kamu mengirim pesan sendiri (sebelumnya pesan sendiri terhitung belum dibaca). Nada pesan masuk grup di pop-up kini juga berbunyi dari daftar chat saat pop-up fokus. Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.53",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.53/Lacostanostra.zip",
+  "sha256": "5b0142a7b221a149ec64fd167770cbf3b9e3951a6f57637ebae6ee2c23829de4",
+  "notes": "Centang dua chat pribadi kini berubah biru langsung saat lawan bicara membaca, walau tidak membalas (sidepanel dan pop-up). Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
 }

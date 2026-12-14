@@ -28,12 +28,12 @@ download_with_fallback() {
   # Retries hard: TLS resets ("Broken pipe") happen on some ISPs/VPNs and a
   # plain --retry 3 does not always ride through them.
   local out="$1" primary="$2" fallback="${3:-}"
-  if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$primary"; then
+  if curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$primary"; then
     return 0
   fi
   if [ -n "$fallback" ]; then
     echo "Server utama gagal, mencoba server cadangan..."
-    curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$fallback" && return 0
+    curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 -o "$out" "$fallback" && return 0
   fi
   return 1
 }

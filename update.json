@@ -1,6 +1,6 @@
 {
-  "version": "7.57",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.57/Lacostanostra.zip",
-  "sha256": "2550b5cb35adfd69eb5055eb4b5beb3aac65fe424fc71592262c828660b9f781",
-  "notes": "Daftar online kembali akurat tanpa error: status online ditulis tiap 5 menit selama panel terbuka (jendela online 12 menit) — hemat dibanding cara lama. Wordfinder lebih cepat merespons popup (highlight nyaris seketika, sebelumnya terasa delay ±1 detik di Membership Overview). Cara update: jalankan installer yang sudah kamu simpan lalu Reload di chrome://extensions."
+  "version": "7.58",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.58/Lacostanostra.zip",
+  "sha256": "dc503fc9330f3f9965926c17c28d51e1583bee16ab1ee043a67f7c9383d40636",
+  "notes": "Presence: heartbeat terjadwal 3 menit di jam sibuk pergantian shift (07.45-08.15 & 19.45-20.15 WIB), 1 jam di luar itu. Backup kini lengkap: tema + wallpaper, palet, tema halaman web, nada lock/break + file suara kustom, interval, platform form, dan semua setting ikut terbackup. Efek angka TO berputar 360 derajat lalu berdenyut 3x saat ganti member. Wordfinder: slider Cahaya Luar, deteksi halaman gelap diperbaiki, efek Panah/Denyut per kata. Form FREE: platform otomatis dari member detail. Chat grup: balas pesan + tag @. Perbaikan pencatatan Pass LVREEL manual. Cara update: jalankan installer lalu Reload di chrome://extensions."
 }

@@ -1,6 +1,6 @@
 {
   "version": "7.58",
   "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.58/Lacostanostra.zip",
-  "sha256": "dc503fc9330f3f9965926c17c28d51e1583bee16ab1ee043a67f7c9383d40636",
-  "notes": "Presence: heartbeat terjadwal 3 menit di jam sibuk pergantian shift (07.45-08.15 & 19.45-20.15 WIB), 1 jam di luar itu. Backup kini lengkap: tema + wallpaper, palet, tema halaman web, nada lock/break + file suara kustom, interval, platform form, dan semua setting ikut terbackup. Efek angka TO berputar 360 derajat lalu berdenyut 3x saat ganti member. Wordfinder: slider Cahaya Luar, deteksi halaman gelap diperbaiki, efek Panah/Denyut per kata. Form FREE: platform otomatis dari member detail. Chat grup: balas pesan + tag @. Perbaikan pencatatan Pass LVREEL manual. Cara update: jalankan installer lalu Reload di chrome://extensions."
+  "sha256": "a70156cc265a32d4dbe3e72e893f9daa370652f9bd5298f2779b15e75efbf240",
+  "notes": "Presence: heartbeat terjadwal 3 menit di jam sibuk pergantian shift (07.45-08.15 & 19.45-20.15 WIB), 1 jam di luar itu. Backup kini lengkap: tema + wallpaper, palet, tema halaman web, nada lock/break + file suara kustom, interval, platform form, dan semua setting ikut terbackup. Efek angka TO berputar 360 derajat lalu berdenyut 3x saat ganti member. Wordfinder: slider Cahaya Luar, deteksi halaman gelap diperbaiki, efek Panah/Denyut per kata. Form FREE: platform otomatis dari member detail. Chat grup: balas pesan + tag @. Perbaikan pencatatan Pass LVREEL manual dan teks Daily Check-in yang kini mengambil platform langsung dari member detail yang terbuka. Cara update: jalankan installer lalu Reload di chrome://extensions."
 }

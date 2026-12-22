@@ -1,6 +1,6 @@
 {
-  "version": "7.59",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.59/Lacostanostra.zip",
-  "sha256": "59a002b243e1ca72887b10bb4830553e1da79cb50ddfa821886399340f813ee3",
-  "notes": "Chat grup dihapus. Status online kini ditentukan dari kapan terakhir terlihat (bukan lagi penanda engaged): user yang panelnya terbuka terlihat online, yang sudah lama tidak aktif otomatis offline. Status online hanya terlihat admin; user tetap bisa berkirim pesan walau lawan bicara offline. Login lebih aman: akun approved/admin tidak lagi ter-reset saat minta akses ulang. Backup server khusus admin (tombol Server) sebagai cadangan terakhir data lokal. Cara update: jalankan installer lalu Reload di chrome://extensions."
+  "version": "7.60",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.60/Lacostanostra.zip",
+  "sha256": "6ec3890f3d2dbe138de90ea0cbdaceb0eea8b53b9c6f897a7915f3016cf03f0a",
+  "notes": "Perbaikan suara notif lock: platform yang di-mute tidak lagi berbunyi. Audit case 11 dihapus. Chat pribadi dan group chat dihapus di rilis ini. Cara update: jalankan installer lalu Reload di chrome://extensions."
 }

@@ -1,6 +1,6 @@
 {
-  "version": "7.60",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.60/Lacostanostra.zip",
-  "sha256": "6ec3890f3d2dbe138de90ea0cbdaceb0eea8b53b9c6f897a7915f3016cf03f0a",
-  "notes": "Perbaikan suara notif lock: platform yang di-mute tidak lagi berbunyi. Audit case 11 dihapus. Chat pribadi dan group chat dihapus di rilis ini. Cara update: jalankan installer lalu Reload di chrome://extensions."
+  "version": "7.61",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.61/Lacostanostra.zip",
+  "sha256": "6e996b484891e8e0a1416d8f756acffd3b0ed458323aff35b47642c94a491576",
+  "notes": "Audit: penomoran case dirapikan berurutan setelah case lama 11 dihapus (sekarang 1-13 tanpa celah). Cara update: jalankan installer lalu Reload di chrome://extensions."
 }

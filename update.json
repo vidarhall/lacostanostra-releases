@@ -1,6 +1,6 @@
 {
-  "version": "7.64",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.64/Lacostanostra.zip",
-  "sha256": "3ab79ebb0769a4b7da0a0304e41c161328ec7550f8cc29eb445e4af436470db5",
-  "notes": "Chat pribadi dan group chat dimatikan total dari panel. Cara update: jalankan installer lalu Reload di chrome://extensions."
+  "version": "7.65",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.65/Lacostanostra.zip",
+  "sha256": "80d9e751efc76f8a26cf2400a039058e0b23c485fafa1496823054fa170db696",
+  "notes": "WordFinder: Cahaya Luar aktif di gaya Isian. Web kerja: teks dan angka berwarna lebih nyaman di tema gelap, font tabel tetap sesuai kesepakatan. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
 }

@@ -1,6 +1,6 @@
 {
-  "version": "7.65",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.65/Lacostanostra.zip",
-  "sha256": "80d9e751efc76f8a26cf2400a039058e0b23c485fafa1496823054fa170db696",
-  "notes": "WordFinder: Cahaya Luar aktif di gaya Isian. Web kerja: teks dan angka berwarna lebih nyaman di tema gelap, font tabel tetap sesuai kesepakatan. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
+  "version": "7.66",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.66/Lacostanostra.zip",
+  "sha256": "57f6ed204d09cc3cbec5a7f7995c45a953ed385b651e031fcd0d57dc336e1b26",
+  "notes": "LVREEL: lock dihitung dari API withdraw list (lebih cepat dan akurat). Lock lama tidak lagi tertinggal setelah extension ditutup/dibuka. WordFinder dan tampilan tema web diperbarui. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
 }

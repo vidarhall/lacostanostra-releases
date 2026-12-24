@@ -1,6 +1,6 @@
 {
-  "version": "7.66",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.66/Lacostanostra.zip",
-  "sha256": "e19dea5e23e6e8fc095b7a3c5665a6ea051b5ace8e3f030a2a0b204212453490",
-  "notes": "LVREEL: lock dihitung dari API withdraw list (lebih cepat dan akurat). Lock lama tidak lagi tertinggal setelah extension ditutup/dibuka. WordFinder dan tampilan tema web diperbarui. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
+  "version": "7.67",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.67/Lacostanostra.zip",
+  "sha256": "4d14ad30d45eff0fb5e62edf90dc5281906882f993823bda219d0efb52a95c67",
+  "notes": "Menu/navigasi dan TO Quick Report diselaraskan; Backup/Import/Restore/Server dipindah ke Pengaturan admin. Auto Search lebih stabil. Setelah update, Reload ekstensi lalu F5 halaman platform."
 }

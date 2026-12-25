@@ -1,6 +1,6 @@
 {
-  "version": "7.71",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.71/Lacostanostra.zip",
-  "sha256": "b36eb44e12e653bdfa5f4f653ee2c9d5de4b0dae23cbee451a39c972ce2d8ada",
-  "notes": "Dialog Account transaction di Windows diperlebar hingga 16 px dari tepi jendela, maksimal 1600 px, agar kolom Operator lebih mudah terlihat. Ukuran dialog di Mac tidak berubah."
+  "version": "7.72",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.72/Lacostanostra.zip",
+  "sha256": "8f25c7a3aa676f264ec28eddd06e16ecc9fab26b24558e483549e5b407700bfe",
+  "notes": "Lebar Account transaction di Mac dipulihkan ke ukuran lebih lebar sebelumnya. Di Windows dialog tetap diperlebar agar kolom Operator lebih mudah terlihat. ZIP ini hanya berisi ekstensi."
 }

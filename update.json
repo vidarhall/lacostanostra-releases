@@ -1,6 +1,6 @@
 {
   "version": "7.68",
   "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.68/Lacostanostra.zip",
-  "sha256": "10d0abc1abd1014c72cefac3952f7f8393b94a80672414698ee0c95c62ee58f7",
-  "notes": "Main melaporkan hitungan lock per user dan platform ke admin, disertai sumber API/DOM serta waktu deteksi dan penerimaan. Setelah update, reload ekstensi Main dan buka ulang panel; admin dapat membandingkan selisih di USER ONLINE. Fitur ini memerlukan Firestore rules terbaru."
+  "sha256": "eeda8953745f4ec9e25b5ffb21257613b975c581b4f5b4af62a8966188a8f50e",
+  "notes": "Main melaporkan hitungan lock per user/platform ke admin, dengan sumber API/DOM dan waktu. Dialog Account transaction pada Member Overview kini lebih lebar. Setelah update, reload Main dan buka ulang panel; admin cek USER ONLINE. Fitur laporan lock memerlukan Firestore rules terbaru."
 }

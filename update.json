@@ -1,6 +1,6 @@
 {
-  "version": "7.67",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.67/Lacostanostra.zip",
-  "sha256": "4d14ad30d45eff0fb5e62edf90dc5281906882f993823bda219d0efb52a95c67",
-  "notes": "Menu/navigasi dan TO Quick Report diselaraskan; Backup/Import/Restore/Server dipindah ke Pengaturan admin. Auto Search lebih stabil. Setelah update, Reload ekstensi lalu F5 halaman platform."
+  "version": "7.68",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.68/Lacostanostra.zip",
+  "sha256": "10d0abc1abd1014c72cefac3952f7f8393b94a80672414698ee0c95c62ee58f7",
+  "notes": "Main melaporkan hitungan lock per user dan platform ke admin, disertai sumber API/DOM serta waktu deteksi dan penerimaan. Setelah update, reload ekstensi Main dan buka ulang panel; admin dapat membandingkan selisih di USER ONLINE. Fitur ini memerlukan Firestore rules terbaru."
 }

@@ -1,6 +1,6 @@
 {
-  "version": "7.70",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.70/Lacostanostra.zip",
-  "sha256": "b45ec265d15eca29e600287760a230d9f4be602fccd5c856b29765e2b31422d0",
-  "notes": "Dialog Account transaction disesuaikan ke 90% lebar jendela, maksimal 1450 px. Pemeriksaan dialog kini hanya berjalan saat dialog berubah dan memakai cache agar pembaruan tabel tidak memindai semua dialog terus-menerus. Reload Main lalu uji di Windows: pastikan kolom Operator mudah terlihat dan pantau apakah interaksi terasa lebih ringan."
+  "version": "7.71",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.71/Lacostanostra.zip",
+  "sha256": "b36eb44e12e653bdfa5f4f653ee2c9d5de4b0dae23cbee451a39c972ce2d8ada",
+  "notes": "Dialog Account transaction di Windows diperlebar hingga 16 px dari tepi jendela, maksimal 1600 px, agar kolom Operator lebih mudah terlihat. Ukuran dialog di Mac tidak berubah."
 }

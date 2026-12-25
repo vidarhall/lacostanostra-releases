@@ -1,6 +1,6 @@
 {
-  "version": "7.72",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.72/Lacostanostra.zip",
-  "sha256": "8f25c7a3aa676f264ec28eddd06e16ecc9fab26b24558e483549e5b407700bfe",
-  "notes": "Lebar Account transaction di Mac dipulihkan ke ukuran lebih lebar sebelumnya. Di Windows dialog tetap diperlebar agar kolom Operator lebih mudah terlihat. ZIP ini hanya berisi ekstensi."
+  "version": "7.73",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.73/Lacostanostra.zip",
+  "sha256": "b850660a9714094ee463e81c37ad5892ea8d0519209e9081c739645c749e6341",
+  "notes": "Pengiriman dan tampilan snapshot lock lintas user dinonaktifkan. Pemantauan lock lokal tetap berjalan. Paket hanya berisi ekstensi."
 }

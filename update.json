@@ -1,6 +1,6 @@
 {
-  "version": "7.73",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.73/Lacostanostra.zip",
-  "sha256": "b850660a9714094ee463e81c37ad5892ea8d0519209e9081c739645c749e6341",
-  "notes": "Pengiriman dan tampilan snapshot lock lintas user dinonaktifkan. Pemantauan lock lokal tetap berjalan. Paket hanya berisi ekstensi."
+  "version": "7.74",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.74/Lacostanostra.zip",
+  "sha256": "853f01643b17b9334b759a398ecf2e9017b38dc4f8f194fc088f309dce7ca48a",
+  "notes": "LVREEL: dipantau di Withdrawal Order Logs lama dan baru; baris Withdrawal Successful tidak dihitung lock. Perbaikan tampilan panel. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
 }

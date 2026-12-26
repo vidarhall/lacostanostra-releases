@@ -1,6 +1,6 @@
 {
-  "version": "7.74",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.74/Lacostanostra.zip",
-  "sha256": "853f01643b17b9334b759a398ecf2e9017b38dc4f8f194fc088f309dce7ca48a",
-  "notes": "LVREEL: dipantau di Withdrawal Order Logs lama dan baru; baris Withdrawal Successful tidak dihitung lock. Perbaikan tampilan panel. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
+  "version": "7.75",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.75/Lacostanostra.zip",
+  "sha256": "4172e7d860a380e9e5268b0a7cf3b7e9d88be6476851beb6a07e42443655b759",
+  "notes": "LVREEL: baris Withdrawal Failed tidak lagi dihitung sebagai lock masuk (angka nyangkut hilang). Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
 }

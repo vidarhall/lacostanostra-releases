@@ -1,6 +1,6 @@
 {
-  "version": "7.78",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.78/Lacostanostra.zip",
-  "sha256": "786df2907deb5a0aee7d9de8ea67162f8207e7baca5b04f0f5ea4d59126e6700",
-  "notes": "Keamanan akun diperkuat: ekstensi hanya berjalan untuk akun yang sudah login dan disetujui. Menu titik tiga baru yang mengikuti tema. Pengaturan dan form lebih ringkas. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.79",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.79/Lacostanostra.zip",
+  "sha256": "317c8d558515301e5680ee29d07846ce21624b413de1156bb41761cb8d3df917",
+  "notes": "Menu titik tiga lebih bening, sama seperti kartu Home. Pengaturan terbuka dengan geseran halus. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

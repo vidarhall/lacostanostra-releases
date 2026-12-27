@@ -1,6 +1,6 @@
 {
-  "version": "7.77",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.77/Lacostanostra.zip",
-  "sha256": "2759bdcf1e61cf08614872f15abda775b0e646f0226b09f0522df782b9bb6095",
-  "notes": "Update berikutnya bisa langsung dari Info, tanpa installer. Pop-up peringatan dan form Pengaturan lebih jelas dan mengikuti tema. Backup & Restore kini tersedia untuk semua pengguna di Pengaturan. Cara update ke versi ini: jalankan installer lalu Reload ekstensi, kemudian F5 halaman platform."
+  "version": "7.78",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.78/Lacostanostra.zip",
+  "sha256": "786df2907deb5a0aee7d9de8ea67162f8207e7baca5b04f0f5ea4d59126e6700",
+  "notes": "Keamanan akun diperkuat: ekstensi hanya berjalan untuk akun yang sudah login dan disetujui. Menu titik tiga baru yang mengikuti tema. Pengaturan dan form lebih ringkas. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

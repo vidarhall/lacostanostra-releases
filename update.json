@@ -1,6 +1,6 @@
 {
-  "version": "7.75",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.75/Lacostanostra.zip",
-  "sha256": "4172e7d860a380e9e5268b0a7cf3b7e9d88be6476851beb6a07e42443655b759",
-  "notes": "LVREEL: baris Withdrawal Failed tidak lagi dihitung sebagai lock masuk (angka nyangkut hilang). Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
+  "version": "7.76",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.76/Lacostanostra.zip",
+  "sha256": "bb73c55466fd008aaf787df2a58e6d0a632daf9a513575ffcbccc563404512c4",
+  "notes": "Tampilan baru: Home, form, Team, Theme dan Shift lebih rapi; tombol Simpan berwarna biru; tombol Copy dan Grab menunjukkan berhasil/gagal; urutan menu Home bisa diubah dengan tahan lalu geser. Peringatan hilang sendiri 5 detik, member 0 depo dikenali. Cara update: installer lalu Reload ekstensi, kemudian F5 halaman platform."
 }

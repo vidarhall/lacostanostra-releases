@@ -110,7 +110,7 @@ powershell -NoProfile -Command "Get-ChildItem '%BACKUP_ROOT%' -Directory | Sort-
 :pasang_baru
 echo [6/6] Memasang versi %VER%...
 if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%" || goto :gagal_pasang
-robocopy "%WORK%\extract" "%INSTALL_DIR%" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS >nul
+robocopy "%WORK%\extract" "%INSTALL_DIR%" /MIR /XF lacostanostra-backup.json /R:2 /W:1 /NFL /NDL /NJH /NJS >nul
 if errorlevel 8 goto :gagal_pasang
 
 set "FINAL_VER="
@@ -138,7 +138,7 @@ echo.
 echo PENTING - khusus pertama kali update:
 echo Bila Chrome masih memakai folder lama (mis. Downloads), klik Reload
 echo saja TIDAK akan berpindah versi. Lakukan sekali ini:
-echo   1. Di chrome://extensions klik Remove pada Lacostanostra lama
+echo   1. JANGAN klik Remove, karena Remove menghapus semua data kamu
 echo   2. Klik Load unpacked, pilih folder di atas: %INSTALL_DIR%
 echo Setelah itu update berikutnya cukup klik Reload setelah installer.
 echo Data kamu tetap sama (ID ekstensi sama di folder mana pun).

@@ -1,6 +1,6 @@
 {
-  "version": "7.80",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.80/Lacostanostra.zip",
-  "sha256": "ff0c1ca652c4f297462635d674a2163ea9174efc349a7fdfd226adb69633d64a",
-  "notes": "Pop-up 0 depo tidak lagi muncul untuk member yang sudah deposit. Pop-up 0 depo hanya untuk VND dan MMK. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.81",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.81/Lacostanostra.zip",
+  "sha256": "a3844cf3f4667a9972e06faec5d95d6dd8c30a8d362231f43778a5ced3ee4452",
+  "notes": "Tulisan menu tetap tampil di jendela pop-up yang sempit. Tombol kembali di Form, Audit, Remark, dan Shift. Letak dan ukuran jendela pop-up diingat. Ada peringatan sehari sebelum masa aktif habis, dan ekstensi terkunci otomatis saat masa aktif habis. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

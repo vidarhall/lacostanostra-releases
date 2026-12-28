@@ -112,7 +112,7 @@ fi
 
 echo "[6/6] Memasang versi $VER..."
 mkdir -p "$INSTALL_DIR" || fail "Tidak bisa membuat folder instalasi di $INSTALL_DIR."
-rsync -a --delete "$WORK/extract/" "$INSTALL_DIR/" || fail "Pemasangan gagal. Bila folder lama sudah terbackup, folder backup ada di: ${BACKUP_DIR:-$BACKUP_ROOT}"
+rsync -a --delete --exclude /lacostanostra-backup.json "$WORK/extract/" "$INSTALL_DIR/" || fail "Pemasangan gagal. Bila folder lama sudah terbackup, folder backup ada di: ${BACKUP_DIR:-$BACKUP_ROOT}"
 
 FINAL_VER="$(extract_json_string version "$INSTALL_DIR/manifest.json")"
 if [ "$FINAL_VER" != "$VER" ]; then
@@ -135,7 +135,7 @@ echo ""
 echo "PENTING - khusus pertama kali update:"
 echo "Bila Chrome masih memakai folder lama (mis. Downloads), klik Reload"
 echo "saja TIDAK akan berpindah versi. Lakukan sekali ini:"
-echo "  1. Di chrome://extensions klik Remove pada Lacostanostra lama"
+echo "  1. Di chrome://extensions JANGAN klik Remove, karena Remove menghapus semua data kamu"
 echo "  2. Klik Load unpacked, pilih folder di atas: $INSTALL_DIR"
 echo "Setelah itu update berikutnya cukup klik Reload setelah installer."
 echo "Data kamu tetap sama (ID ekstensi sama di folder mana pun)."

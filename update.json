@@ -1,6 +1,6 @@
 {
-  "version": "7.81",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.81/Lacostanostra.zip",
-  "sha256": "a3844cf3f4667a9972e06faec5d95d6dd8c30a8d362231f43778a5ced3ee4452",
-  "notes": "Tulisan menu tetap tampil di jendela pop-up yang sempit. Tombol kembali di Form, Audit, Remark, dan Shift. Letak dan ukuran jendela pop-up diingat. Ada peringatan sehari sebelum masa aktif habis, dan ekstensi terkunci otomatis saat masa aktif habis. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.82",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.82/Lacostanostra.zip",
+  "sha256": "b1547d4f63fb9691fb42c58af96d50a0620c8ed597e11b7800a2b213ebc093c7",
+  "notes": "Data di-backup otomatis setiap kali update, dan kembali sendiri bila ekstensi dipasang ulang. Folder update tidak mudah terlupa lagi. Jangan klik Remove di halaman ekstensi, karena itu menghapus data. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

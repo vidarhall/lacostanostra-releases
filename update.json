@@ -1,6 +1,6 @@
 {
-  "version": "7.83",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.83/Lacostanostra.zip",
-  "sha256": "7a97d15e515267dc458aa453851b62efb1393463bf8758ef11cce25cb8070fdb",
-  "notes": "Member detail kini menampilkan jumlah depo/WD, W/L, dan jenis game. LVREEL menyegarkan tabelnya sendiri setiap lock berubah, dan klik LVREEL langsung membuka member yang siap di-Approved. Form Free dan Remark mengikuti member yang sedang dibuka. Kartu Turnover dan member bisa digeser. Wordfinder dan tulisan di web kerja lebih mudah dibaca. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.84",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.84/Lacostanostra.zip",
+  "sha256": "4eea79432710697d4ac2c980004e7e9566404e21b1ef0142e70f8555f0d9f991",
+  "notes": "Pembacaan lock 66MX pulih sendiri bila sempat terputus. Lock Monitor kini menampilkan tingkat lock, border cahaya untuk lock milik Anda, serta tombol suara di dalam tombol platform. Saat Turnover tertulis SLOT, klik tulisan Turnover untuk melihat angka aslinya. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

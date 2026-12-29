@@ -1,6 +1,6 @@
 {
-  "version": "7.82",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.82/Lacostanostra.zip",
-  "sha256": "b1547d4f63fb9691fb42c58af96d50a0620c8ed597e11b7800a2b213ebc093c7",
-  "notes": "Data di-backup otomatis setiap kali update, dan kembali sendiri bila ekstensi dipasang ulang. Folder update tidak mudah terlupa lagi. Jangan klik Remove di halaman ekstensi, karena itu menghapus data. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.83",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.83/Lacostanostra.zip",
+  "sha256": "7a97d15e515267dc458aa453851b62efb1393463bf8758ef11cce25cb8070fdb",
+  "notes": "Member detail kini menampilkan jumlah depo/WD, W/L, dan jenis game. LVREEL menyegarkan tabelnya sendiri setiap lock berubah, dan klik LVREEL langsung membuka member yang siap di-Approved. Form Free dan Remark mengikuti member yang sedang dibuka. Kartu Turnover dan member bisa digeser. Wordfinder dan tulisan di web kerja lebih mudah dibaca. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

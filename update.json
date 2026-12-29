@@ -1,6 +1,6 @@
 {
-  "version": "7.84",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.84/Lacostanostra.zip",
-  "sha256": "4eea79432710697d4ac2c980004e7e9566404e21b1ef0142e70f8555f0d9f991",
-  "notes": "Pembacaan lock 66MX pulih sendiri bila sempat terputus. Lock Monitor kini menampilkan tingkat lock, border cahaya untuk lock milik Anda, serta tombol suara di dalam tombol platform. Saat Turnover tertulis SLOT, klik tulisan Turnover untuk melihat angka aslinya. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.85",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.85/Lacostanostra.zip",
+  "sha256": "8018403d343feb94e33fa11d3d8f3d59ad39dffcac42f28acb90aba176a0ff07",
+  "notes": "Suara lock yang Anda simpan lebih stabil saat banyak platform aktif dan tidak mudah berganti ke suara Google. Ikon tingkat lock lebih kecil dan senada dengan tanda panah. Tag member kini berada tepat di atas Turnover, dan tombol Turnover saat SLOT lebih jelas. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

@@ -1,6 +1,6 @@
 {
   "version": "7.89",
   "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.89/Lacostanostra.zip",
-  "sha256": "223c58671277b5700eee830d56895178eceb85e53b2897e7ddead4b911a65226",
-  "notes": "Klik dua kali Bet Time atau Settlement Time di tabel web: tanggal dan jamnya langsung tersalin. 66MX tetap aktif di Lock Monitor saat daftarnya kosong. Lock 66MX tetap terbaca saat Anda membuka detail member atau daftar lain. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "sha256": "83f8f0ab3206604130fcf13190d654dfea494f7903f1c6aae13371690e43df60",
+  "notes": "Perbaikan bug 66MX: lock tetap terbaca dan pulih sendiri setelah koneksi putus."
 }

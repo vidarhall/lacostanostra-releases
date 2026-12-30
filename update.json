@@ -1,6 +1,6 @@
 {
-  "version": "7.87",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.87/Lacostanostra.zip",
-  "sha256": "13196c043fe031e411efb9a1d11aecc1806cea7b77629d17e725426179c84442",
-  "notes": "Wordfinder jauh lebih ringan di tabel panjang, dan warnanya tidak lagi hilang sesaat. Lock Monitor: penarikan gagal di LVREEL tidak lagi dihitung, dan 66MX hilang dari daftar setelah logout. Suara lock dan suara break kini ada di Settings. Wallpaper bisa dikembalikan ke Bawaan lewat Theme. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.88",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.88/Lacostanostra.zip",
+  "sha256": "fe4aa7366fd23e32a10aef9ab29379287882fbc69f2469ced8ad8225c6d7c257",
+  "notes": "Lock 66MX tetap terbaca saat Anda membuka detail member atau daftar lain, dan tidak lagi berhenti di angka lama. Wordfinder jauh lebih ringan di tabel panjang. Suara lock dan suara break ada di Settings. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

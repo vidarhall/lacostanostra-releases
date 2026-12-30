@@ -1,7 +1,7 @@
 {
-  "version": "7.90",
+  "version": "7.91",
   "requiredVersion": "7.90",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.90/Lacostanostra.zip",
-  "sha256": "60f75f9f151b99aa60f2a91dc29c05cb09ca21db7c697af8ac2d004fe2681678",
-  "notes": "Perbaikan 66MX: selalu tampil aktif di Lock Monitor selama lamannya terbuka."
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.91/Lacostanostra.zip",
+  "sha256": "48c46e807477df9db22a8c7a65fdcf3692f8e2d12d47e24abeb51280141d0240",
+  "notes": "Tema baru Modern, tampilan Glassy dan Solid diperbarui, nama game lengkap di detail member. Termasuk perbaikan 66MX: selalu tampil aktif selama lamannya terbuka."
 }

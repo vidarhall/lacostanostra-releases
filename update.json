@@ -1,6 +1,6 @@
 {
-  "version": "7.88",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.88/Lacostanostra.zip",
-  "sha256": "fe4aa7366fd23e32a10aef9ab29379287882fbc69f2469ced8ad8225c6d7c257",
-  "notes": "Lock 66MX tetap terbaca saat Anda membuka detail member atau daftar lain, dan tidak lagi berhenti di angka lama. Wordfinder jauh lebih ringan di tabel panjang. Suara lock dan suara break ada di Settings. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
+  "version": "7.89",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.89/Lacostanostra.zip",
+  "sha256": "223c58671277b5700eee830d56895178eceb85e53b2897e7ddead4b911a65226",
+  "notes": "Klik dua kali Bet Time atau Settlement Time di tabel web: tanggal dan jamnya langsung tersalin. 66MX tetap aktif di Lock Monitor saat daftarnya kosong. Lock 66MX tetap terbaca saat Anda membuka detail member atau daftar lain. Data Anda tetap aman. Cara update: buka Info, klik Cek Update, lalu ikuti langkahnya. Setelah itu muat ulang tab kerja."
 }

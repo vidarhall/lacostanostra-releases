@@ -1,7 +1,7 @@
 {
-  "version": "7.91",
+  "version": "7.92",
   "requiredVersion": "7.90",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.91/Lacostanostra.zip",
-  "sha256": "48c46e807477df9db22a8c7a65fdcf3692f8e2d12d47e24abeb51280141d0240",
-  "notes": "Tema baru Modern, tampilan Glassy dan Solid diperbarui, nama game lengkap di detail member. Termasuk perbaikan 66MX: selalu tampil aktif selama lamannya terbuka."
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.92/Lacostanostra.zip",
+  "sha256": "2b5c457e9b4f6dd05e729699ea451835d0241c476115eb6c69e8763e56f91883",
+  "notes": "Tanda seru merah di 888, 66MX, dan LVREEL berarti halamannya belum disetel: pilih VND saja (888), buka Pending Approval (66MX), buka kedua Withdrawal Order Logs (LVREEL). Baru: peringatan game anomali, namanya diisi di Settings. Termasuk perbaikan 66MX: selalu tampil aktif selama lamannya terbuka."
 }

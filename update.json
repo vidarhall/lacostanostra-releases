@@ -1,7 +1,7 @@
 {
-  "version": "7.92",
-  "requiredVersion": "7.90",
-  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.92/Lacostanostra.zip",
-  "sha256": "2b5c457e9b4f6dd05e729699ea451835d0241c476115eb6c69e8763e56f91883",
-  "notes": "Tanda seru merah di 888, 66MX, dan LVREEL berarti halamannya belum disetel: pilih VND saja (888), buka Pending Approval (66MX), buka kedua Withdrawal Order Logs (LVREEL). Baru: peringatan game anomali, namanya diisi di Settings. Termasuk perbaikan 66MX: selalu tampil aktif selama lamannya terbuka."
+  "version": "7.93",
+  "requiredVersion": "7.93",
+  "zipUrl": "https://github.com/vidarhall/lacostanostra-releases/releases/download/v7.93/Lacostanostra.zip",
+  "sha256": "4745dc7b08f6fd982e78d30553896f2812e1bc26dcf015ade42fab6d0b9af179",
+  "notes": "Perbaikan lag di Bet Record dan lock platform generik yang kadang tidak terhitung. Muat ulang tab kerja setelah update."
 }
